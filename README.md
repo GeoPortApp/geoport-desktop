@@ -1,6 +1,6 @@
-# GeoPort v5: Free iOS & iPhone GPS Location Simulator 🌍
+# GeoPort Desktop v5.2 — Free iOS & iPhone GPS Location Simulator 🌍
 
-> 🚀 **NOW LIVE IN GENERAL AVAILABILITY (GA):** Run GeoPort **100% untethered directly on your iPhone & iPad** after a one-time SideStore setup! Download at [**geoport.me/ios.html**](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo) and star our companion iOS repository ⭐ [**`GeoPortApp/geoport-ios`**](https://github.com/GeoPortApp/geoport-ios)!
+> 🚀 **NEW IN GEOPORT DESKTOP v5.2:** Click **Install GeoPort iOS** to install our standalone iPhone & iPad app straight onto your device over **USB or WiFi** using any free Apple ID — no SideStore, Xcode, or manual pairing files required!
 
 <p align="center">
   <a href="https://buymeacoffee.com/davesc63">
@@ -8,9 +8,9 @@
   </a>
   <br><br>
   <a href="https://geoport.me"><strong>geoport.me</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS (GA)</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS</strong></a> &nbsp;&bull;&nbsp;
   <a href="https://github.com/GeoPortApp/geoport-ios"><strong>Star geoport-ios ⭐</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/guide.html"><strong>4-Step Setup Guide</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://geoport.me/guide.html"><strong>Setup Guide</strong></a> &nbsp;&bull;&nbsp;
   <a href="https://geoport.me/gpx-route-simulator.html"><strong>GPX Route Guide</strong></a>
 </p>
 
@@ -19,10 +19,10 @@
     <img src="https://img.shields.io/github/v/release/GeoPortApp/geoport-desktop?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
   </a>
   <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download">
-    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Download%20Now%20(GA)-14b8a6?style=for-the-badge&logo=apple&logoColor=white" alt="Download GeoPort for iOS GA">
+    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Live%20Now-14b8a6?style=for-the-badge&logo=apple&logoColor=white" alt="GeoPort for iOS">
   </a>
   <a href="https://geoport.me/guide.html">
-    <img src="https://img.shields.io/badge/Docs-4--Step%20Setup%20Guide-38bdf8?style=for-the-badge" alt="4-Step Setup Guide">
+    <img src="https://img.shields.io/badge/Setup-Visual%20Guide-38bdf8?style=for-the-badge" alt="Setup Guide">
   </a>
   <a href="https://discord.gg/genRca55Nb">
     <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join Discord">
@@ -30,90 +30,107 @@
 </p>
 
 <p align="center">
-  <strong>GeoPort is free and community-supported.</strong><br>
-  If GeoPort saves you time or unlocks new workflows, please consider <a href="https://buymeacoffee.com/davesc63"><strong>buying me a beer</strong></a> to help keep development going across every new iOS release!
+  <strong>GeoPort Desktop is 100% free and community-supported.</strong><br>
+  If GeoPort saves you time, please consider <a href="https://buymeacoffee.com/davesc63"><strong>buying me a beer</strong></a> to help keep development going across every new iOS release!
 </p>
 
 ---
 
-## 📱 LIVE NOW (GA): GeoPort for iOS (`v5.1` Standalone iPhone & iPad App)
+## 📱 New in v5.2: Install GeoPort iOS Directly from Your Computer (USB or WiFi)
 
-Run GeoPort **100% standalone directly on your iPhone & iPad** — no PC, Mac, or cable attached during daily simulation! Built with a native **SwiftUI + Rust CoreDevice & Userspace RSD engine**, GeoPort for iOS lets you teleport anywhere on Earth, nudge with the floating Compass D-pad, replay GPX & multi-waypoint street routes with **configurable `km/h` & `mph` speeds (up to `500 km/h` / `310 mph`)**, and switch across **20 built-in languages** using any **$0 Free Apple ID** via **SideStore & LocalDevVPN** (plus zero-PC on-device pairing on iOS 27+).
+Want to change your GPS location straight from your pocket with no computer attached? **GeoPort Desktop v5.2** now includes a guided **Install GeoPort iOS** installer built right in:
 
-- 🚀 **[Download GeoPort for iOS (`geoport.me/ios.html`)](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download)** — Instant SideStore 1-Tap Source & Direct `.ipa` (Free Tier + optional `$9.99 USD / 12-month` 2-device PRO Pass)
-- ⭐ **[Explore & Star `GeoPortApp/geoport-ios` on GitHub](https://github.com/GeoPortApp/geoport-ios)** — Public `.ipa` releases, changelog & issue tracker
-- 📖 **[4-Step Visual Setup Guide (`geoport.me/guide.html`)](https://geoport.me/guide.html)** · **[GPX & Street Route Simulator Guide](https://geoport.me/gpx-route-simulator.html)** · **[2026 Comparison](https://geoport.me/compare.html)**
+1. Open **GeoPort Desktop**, connect your iPhone over **USB or WiFi**, and click **Install GeoPort iOS**.
+2. Sign in with your personal Apple Account (free or paid — your password is used once directly with Apple and never saved) and enter your 6-digit Apple verification code.
+3. Click the glowing **Sign & Install GeoPort iOS** button — GeoPort installs the latest official iOS app and **pushes your pair record automatically** so you're up and running right away.
+4. Grab free [**LocalDevVPN**](https://apps.apple.com/app/localdevvpn/id6755608044) from the App Store, toggle it **Connected**, and take GeoPort anywhere!
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://geoport.me/guide.html">
+        <img src="docs/screenshots/desktop-ios-1-signin-install.png" alt="GeoPort Desktop v5.2 Direct iOS App Installer" width="100%">
+      </a>
+      <br><sub><strong>1. Sign &amp; Install Over USB or WiFi</strong><br>Works with any free Apple ID &amp; pushes your pair record automatically</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo">
+        <img src="docs/screenshots/desktop-ios-2-untethered-ready.png" alt="GeoPort Desktop v5.2 Go Untethered" width="100%">
+      </a>
+      <br><sub><strong>2. Go Untethered Anywhere</strong><br>Connect free LocalDevVPN and control your location right from your iPhone</sub>
+    </td>
+  </tr>
+</table>
+
+> 💡 **Automatic iOS App Update Alerts:** Whenever a newer version of GeoPort iOS is released, GeoPort Desktop detects it automatically when your iPhone connects and gives you a 1-click **Update GeoPort iOS** button!
+
+---
+
+## 📱 GeoPort for iOS — Take Your Location Anywhere
+
+Once installed on your iPhone or iPad, **GeoPort for iOS** works completely on its own:
+
+- **Drop a Pin or Walk Live:** Tap anywhere on the 3D map, search any city or address, or nudge your live location with the on-screen compass D-pad.
+- **Street Routes, GPX & `km/h` / `mph` Speeds:** Tap multiple stops on the map to build custom Walk, Bike, or Drive routes, import `.gpx` files, and set custom playback speeds up to **500 km/h (310 mph)**.
+- **20 Built-In Languages:** Switch languages anytime inside Settings.
+- **Free Tier + Optional PRO Pass:** Try every feature on the Free Tier first, then optionally unlock unlimited session time with a one-time PRO pass (`$9.99 USD / 12 months` across 2 devices, `$3.99 / 30 days`, or `$1.49 / 24h`).
 
 <table align="center">
   <tr>
     <td align="center" width="33%">
       <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download">
-        <img src="docs/screenshots/app-teleport.png" alt="GeoPort iOS Dark Mode Spatial HUD" width="240">
+        <img src="docs/screenshots/app-teleport.png" alt="GeoPort iOS Dark Mode Map" width="240">
       </a>
-      <br><sub><strong>Dark Mode Spatial HUD</strong><br>3D Map, D-Pad &amp; 1-Tap Restore GPS</sub>
+      <br><sub><strong>3D Map &amp; D-Pad</strong><br>Teleport &amp; 1-Tap Restore GPS</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://geoport.me/guide.html">
-        <img src="docs/screenshots/app-light-mode.png" alt="GeoPort iOS Contrast-Tuned Light Mode" width="240">
+        <img src="docs/screenshots/app-light-mode.png" alt="GeoPort iOS Light Mode" width="240">
       </a>
-      <br><sub><strong>Contrast-Tuned Light Mode</strong><br>Crisp Slate-Mist Daylight Controls</sub>
+      <br><sub><strong>Crisp Light Mode</strong><br>Easy-to-Read Daylight Map</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://geoport.me/guide.html">
+      <a href="https://geoport.me/gpx-route-simulator.html">
         <img src="docs/screenshots/app-route.png" alt="GeoPort iOS Street Routes and GPX Player" width="240">
       </a>
-      <br><sub><strong>Street Routes &amp; GPX Player</strong><br>Walk, Run, Cycle &amp; Drive Profiles</sub>
+      <br><sub><strong>Street Routes &amp; GPX</strong><br>Walk, Cycle &amp; Drive Speeds</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 🖥️ Cross-Platform Desktop Studio: Modern Spatial HUD & Classic UI
+## 🖥️ GeoPort Desktop Studio (Windows, macOS & Linux)
 
-**GeoPort Desktop** is a cross-platform iOS GPS location simulation studio for **Windows**, **macOS (Apple Silicon & Intel)**, and **Ubuntu Linux / Headless Servers**. Teleport anywhere on Earth, nudge your position in real time with keyboard arrow keys or the on-screen D-pad, replay GPX/GeoJSON tracks, or cruise along real street-routed journeys over **Wi-Fi** or **USB** — with **zero jailbreak** and **zero `sudo` / Administrator elevation** required.
+Prefer controlling your iPhone or iPad from a computer? **GeoPort Desktop** runs on **Windows 10/11**, **macOS (Apple Silicon & Intel)**, and **Ubuntu / Headless Linux** over **USB or WiFi** — with **no jailbreak**, **no extra kernel drivers**, and **no Administrator / `sudo` prompts**.
 
-### ✨ Desktop Modern UI (`Spatial Location Studio` — Default)
-Sleek dark glassmorphic command deck (`/?ui=modern`) with live Userspace RSD telemetry, saved pin chips, Fuel Watch, Route Builder, 21 dynamic map overlays, and a floating compass D-pad:
+### ✨ Modern Map View (Default)
+Clean dark map workspace with saved pin favourites, route builder, Australian Fuel Mode, 21 switchable map styles, and keyboard arrow-key nudging:
 
 <p align="center">
-  <img src="docs/screenshots/desktop-modern-ui.png" alt="GeoPort v5 Desktop Modern Spatial HUD UI" width="96%">
+  <img src="docs/screenshots/desktop-modern-ui.png" alt="GeoPort Desktop Modern Map View" width="96%">
 </p>
 
-### 🎛️ Desktop Classic UI (`1-Click Switchable`)
-Prefer the original streamlined GeoPort workflow? Click **Classic UI** in the top bar (`/?ui=classic`) anytime to switch instantly with full GPX/Route drawing tools, Fuel Mode, and 1-click pairing export:
+### 🎛️ Classic View (1-Click Switch)
+Prefer the original GeoPort layout? Click **Classic UI** in the top bar anytime to switch right back:
 
 <p align="center">
-  <img src="docs/screenshots/desktop-classic-ui.png" alt="GeoPort v5 Desktop Classic UI" width="96%">
+  <img src="docs/screenshots/desktop-classic-ui.png" alt="GeoPort Desktop Classic View" width="96%">
 </p>
 
 ---
 
-## 🚀 What's New in GeoPort v5 — Pure Userspace Engine!
+## ✨ Why People Love GeoPort Desktop v5.2
 
-GeoPort v5 is a ground-up architectural upgrade built on the latest **`pymobiledevice3` (v11.61+)** and **`pmd-pytcp`** pure-userspace networking stack.
-
-### Why GeoPort v5 is a Huge Leap Forward
-
-| Capability | GeoPort v4 (Legacy) | GeoPort v5 (New!) | Benefit to You |
-| :--- | :--- | :--- | :--- |
-| **CoreDevice RSD Tunnel** | OS Kernel TUN (`utun` / `WinTun` / `/dev/net/tun`) | **100% Pure Userspace TCP/IPv6 RSD** | **No `sudo` password on macOS/Linux** and **no UAC Administrator prompt or `WinTun` driver on Windows!** |
-| **iOS Compatibility** | iOS 17 – iOS 18 | **iOS 17, iOS 18 & iOS 26+** | Ready for Apple's newest iOS builds out of the box |
-| **Wi-Fi Discovery** | Basic Bonjour lookup | **Cryptographic `_apple-mobdev2._tcp` Matching** | Reliably discovers paired iPhones over Wi-Fi even with iOS **Private Wi-Fi Address** MAC randomization enabled |
-| **Linux & Home Servers** | Required root + `/dev/net/tun` + `usbmuxd` | **First-Class Rootless Linux & Headless LXC** | Run GeoPort 24/7 on an Ubuntu box, Raspberry Pi, or unprivileged Proxmox LXC over Wi-Fi and control it from any browser on your LAN |
-| **Location Stability** | Re-opened DVT per update | **Persistent Sub-10ms Location Channel + Keep-Alive** | Instant arrow-key/route updates and rock-solid GPS hold that won't snap back to real GPS mid-session |
-| **Developer Mode Setup** | Required removing passcode | **Passcode-Friendly UI Reveal** | Automatically reveals `Settings → Privacy & Security → Developer Mode` without forcing you to delete Face ID / Passcode |
-| **Web Interface & Maps** | Classic View only | **New Spatial HUD + Classic UI (Zero API Keys)** | Sleek dark glassmorphic Spatial HUD (`/?ui=modern`) + 1-click Classic toggle (`/?ui=classic`) with locally cached OpenStreetMap, Dark, Topo & Satellite tiles |
-
----
-
-## ✨ Key Features
-
-- **🌍 Global Teleportation & Street Routing** — Double-click anywhere on the globe, search any address/landmark, or generate realistic multi-stop street routes with **Walk**, **Run**, **Cycle**, **Drive**, or custom `km/h` speed profiles.
-- **🕹️ Live Keyboard & Touch D-Pad Control** — Nudge your live simulated GPS position smoothly using your keyboard arrow keys or the on-screen compass D-pad.
-- **📂 GPX & GeoJSON Playback** — Drag-and-drop `.gpx` or `.geojson` tracks to simulate runs, rides, and drives with live progress and pause/resume controls.
-- **📶 True Wireless Wi-Fi Workflow** — Pair once over USB, enable Wi-Fi connection, unplug the cable, and simulate wirelessly across your local network.
-- **🎨 Dual Web UI (`Spatial HUD` & `Classic`)** — Launch into the dark glassmorphic Spatial Studio or click **Classic UI** anytime if you prefer the original GeoPort layout.
+| What You Get | How It Helps |
+| :--- | :--- |
+| **No Admin Prompts or Drivers** | Just download and open — no `sudo` password on Mac/Linux and no Administrator prompt or extra drivers on Windows. |
+| **Works with iOS 17 through iOS 27+** | Compatible with Apple's latest iOS releases out of the box. |
+| **Direct iOS App Installer** | Install or update **GeoPort iOS** on your iPhone over USB or WiFi with any free Apple ID. |
+| **Reliable Wi-Fi Connection** | Connect over USB once, then control your iPhone wirelessly across your home Wi-Fi (great for Ubuntu & Proxmox LXC servers too!). |
+| **Rock-Solid Location Hold** | Keeps your simulated GPS steady until you click **Stop GPS** to return to your real location. |
+| **Easy Developer Mode Setup** | Reveals Apple's hidden `Settings → Privacy & Security → Developer Mode` switch in 1 click without removing Face ID or your passcode. |
+| **21 Built-In Map Styles** | Street, Dark, Topographic, Satellite, and Transit maps ready to use with zero API keys required. |
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/geoport-demo.gif" alt="GeoPort Live Demo">
@@ -121,55 +138,9 @@ GeoPort v5 is a ground-up architectural upgrade built on the latest **`pymobiled
 
 ---
 
-## 🗺️ Map Overlays & Local Overrides (No Rebuild Required!)
-
-GeoPort v5.0.2+ includes **21 curated map overlays** out of the box across both the **Spatial HUD** (`🗺️` selector above the D-pad) and **Classic UI** (top-right layer switcher):
-
-- **13 Zero-API-Key Global Overlays** *(work everywhere — `localhost`, LAN IPs like `192.168.x.x`, and headless servers)*:
-  - **Dark**: *Esri Dark Canvas (with Street & Place Labels)*, *OSM Midnight (Detailed Dark)*
-  - **Streets & Terrain**: *Esri World Street Map*, *Esri World Topo Map*, *Esri Light Smooth Canvas*, *OpenStreetMap*, *OpenStreetMap HOT*, *OpenTopoMap (Contours)*
-  - **Satellite & Specialty**: *Esri Satellite Hybrid (Imagery + Roads & Labels)*, *Esri World Imagery*, *Esri National Geographic*, *OPNVKarte (Transit & Airports)*, *CyclOSM (Trails & Bikeways)*
-- **8 Classic Stadia Overlays** *(OSM Bright, Alidade Smooth, Alidade Smooth Dark, Outdoors, Stamen Terrain, Stamen Toner, Stamen Watercolor, Alidade Satellite)*:
-  - Automatically active on `http://localhost` (Windows & macOS desktop).
-  - Running GeoPort on a LAN IP / headless server and want Stadia there too? Click the **`🔑` key icon** next to the map selector (or set `stadia_api_key` below) to paste a free personal [Stadia Maps](https://stadiamaps.com/) API key.
-
-### Live GitHub Sync & Custom Local Overrides
-
-GeoPort automatically syncs new or updated map providers from [`MAP_LAYERS.json`](https://github.com/GeoPortApp/geoport-desktop/blob/main/MAP_LAYERS.json) (or click the **`↻` sync icon** next to the map dropdown anytime) — so map URLs and styles stay fresh without needing a new app binary.
-
-You can also add your own custom XYZ tile servers, set a personal API key, or change default startup layers locally — **applied immediately on browser refresh (`F5`) with no restart or repackaging**:
-
-- **macOS / Linux**: `~/.geoport/map_layers.json` *(or `./MAP_LAYERS.json` in the working directory)*
-- **Windows**: `%USERPROFILE%\.geoport\map_layers.json`
-
-```json
-{
-  "stadia_api_key": "YOUR_OPTIONAL_FREE_STADIA_KEY",
-  "defaults": {
-    "modern_dark": "esri_dark_gray",
-    "modern_light": "esri_world_topo",
-    "classic": "esri_world_street"
-  },
-  "extra_layers": [
-    {
-      "id": "my_custom_tiles",
-      "name": "My Custom XYZ Map",
-      "category": "Custom",
-      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      "maxZoom": 19,
-      "attribution": "© OpenStreetMap contributors"
-    }
-  ]
-}
-```
-
-> **Tip for UI Tinkerers:** GeoPort v5 also checks `~/.geoport/templates/` (and `./templates/` next to the binary) *before* bundled templates — drop a customized `map_modern.html` or `map.html` there and hit refresh (`F5`) to tweak the UI live without rebuilding!
-
----
-
 ## ⛽ Australian Fuel Mode
 
-For the 🇦🇺 Aussies 🇦🇺 chasing the sharpest bowser prices — switch to **Fuel Mode** in GeoPort to find the cheapest live fuel stations across **QLD, NSW, VIC, WA, and ACT** by fuel grade (`U91`, `E10`, `U95`, `U98`, `Diesel`, `LPG`) and jump straight to the station pin in one click!
+For the 🇦🇺 Aussies 🇦🇺 chasing the sharpest bowser prices — switch to **Fuel Mode** in GeoPort to browse live fuel station prices across **QLD, NSW, VIC, WA, and ACT** (`U91`, `E10`, `U95`, `U98`, `Diesel`, `LPG`) and jump straight to the cheapest station in one click!
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/fuel.png" alt="GeoPort Fuel Mode" width="55%">
@@ -177,47 +148,38 @@ For the 🇦🇺 Aussies 🇦🇺 chasing the sharpest bowser prices — switch 
 
 ---
 
-## 🛠️ Developer Mode Made Easy
+## 📦 Download & Quick Start
 
-Apple requires **Developer Mode** to be enabled on iOS 16+ before location simulation services become available. GeoPort detects this automatically when you connect:
+**No Python, Xcode, or command-line setup needed** — grab the ready-to-run download for your system:
 
-- **No Passcode Set**: GeoPort enables Developer Mode directly.
-- **Passcode / Face ID Enabled**: GeoPort v5 automatically reveals the hidden **Developer Mode** menu in `Settings → Privacy & Security → Developer Mode` on your iPhone so you can toggle it on **without removing your passcode**.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/devmode.png" alt="Developer Mode" width="50%">
-</p>
-
----
-
-## 📦 Desktop Installation & Quick Start
-
-**No Python, Xcode, or command-line tools required** — GeoPort Desktop ships as a single self-contained download for every platform:
-
-1. **Download the latest Desktop release** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/geoport-desktop/releases/latest):
-   - **Windows 10 / 11 (x64)**: `GeoPort-Windows-v5.x.x.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from Microsoft Store so Windows has Apple's USB/Bonjour driver)*
-   - **macOS Apple Silicon (M1–M4)**: `GeoPort-arm-v5.x.x.dmg`
-   - **macOS Intel (x86_64)**: `GeoPort-x86-v5.x.x.dmg`
-   - **Ubuntu Linux / Headless LXC (x86_64)**: `GeoPort-ubuntu-v5.x.x.zip` *(includes `systemd` service unit & headless Wi-Fi guide)*
-2. **Launch GeoPort** — no Administrator or `sudo` elevation needed! Your browser will open `http://localhost:54321` (or access `http://<server-ip>:54321` on headless Linux).
-3. **Select your iPhone/iPad** (USB or Wi-Fi), click **Connect**, drop a pin on the map, and hit **Simulate**!
-4. When finished, click **Stop GPS** (or reconnect anytime and click **Stop GPS** to restore real hardware GPS immediately).
-5. **Want 100% Untethered On-Device iOS Simulation?** Install [**GeoPort for iOS (GA)**](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download), star [**`GeoPortApp/geoport-ios`**](https://github.com/GeoPortApp/geoport-ios), and follow the [**4-Step Setup Guide**](https://geoport.me/guide.html)!
+1. **Download GeoPort Desktop v5.2** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/geoport-desktop/releases/latest):
+   - **Windows 10 / 11 (x64):** `GeoPort-Windows-v5.2.0.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from the Microsoft Store so Windows can talk to your iPhone)*
+   - **macOS Apple Silicon (M1–M4):** `GeoPort-arm-v5.2.0.dmg`
+   - **macOS Intel:** `GeoPort-x86-v5.2.0.dmg`
+   - **Ubuntu Linux / Headless LXC:** `GeoPort-ubuntu-v5.2.0.zip`
+2. **Open GeoPort** — your browser opens `http://localhost:54321` automatically.
+3. **Want GeoPort on your phone?** Click **Install GeoPort iOS** to put the untethered app straight onto your iPhone!
+4. **Simulating from Desktop?** Pick your iPhone from the dropdown (USB or WiFi), click **Connect**, click anywhere on the map, and hit **Simulate** (click **Stop GPS** anytime to restore your real GPS).
 
 ---
 
-## 🙏 Credits & Tech Stack
+## 🗺️ Customizing Map Styles (Optional)
 
-GeoPort v5 is built with Python, Flask, Socket.IO, Leaflet, OpenStreetMap, and the incredible open-source iOS tooling ecosystem:
-
-- [**pymobiledevice3**](https://github.com/doronz88/pymobiledevice3) & `pmd-pytcp` by [@doronz88](https://github.com/doronz88) — powering pure-userspace CoreDevice RSD tunnels and iOS service communication
-- [**iFakeLocation**](https://github.com/master131/iFakeLocation) — original inspiration for browser-based location simulation
+GeoPort includes **21 map styles** out of the box and stays updated automatically from [`MAP_LAYERS.json`](https://github.com/GeoPortApp/geoport-desktop/blob/main/MAP_LAYERS.json). Want to add your own custom tile URL or a free personal [Stadia Maps](https://stadiamaps.com/) key for LAN servers? Drop a `map_layers.json` file in `~/.geoport/` (`%USERPROFILE%\.geoport\` on Windows) and refresh your browser.
 
 ---
 
-## 🍺 Pay It Forward
+## 🙏 Credits
 
-If GeoPort helps you out, please consider buying me a beer so I can keep supporting new iOS versions, platforms, and features!
+Special thanks to the open-source community projects that help make GeoPort possible:
+- [**pymobiledevice3**](https://github.com/doronz88/pymobiledevice3) by [@doronz88](https://github.com/doronz88)
+- [**iFakeLocation**](https://github.com/master131/iFakeLocation) by [@master131](https://github.com/master131)
+
+---
+
+## 🍺 Buy Me a Beer
+
+If GeoPort helps you out, please consider buying me a beer so I can keep supporting new iOS versions and features!
 
 <p align="center">
   <a href="https://buymeacoffee.com/davesc63">
