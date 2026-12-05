@@ -153,10 +153,10 @@ For the 🇦🇺 Aussies 🇦🇺 chasing the sharpest bowser prices — switch 
 **No Python, Xcode, or command-line setup needed** — grab the ready-to-run download for your system:
 
 1. **Download GeoPort Desktop v5.2** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/geoport-desktop/releases/latest):
-   - **Windows 10 / 11 (x64):** `GeoPort-Windows-v5.2.0.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from the Microsoft Store so Windows can talk to your iPhone)*
-   - **macOS Apple Silicon (M1–M4):** `GeoPort-arm-v5.2.0.dmg`
-   - **macOS Intel:** `GeoPort-x86-v5.2.0.dmg`
-   - **Ubuntu Linux / Headless LXC:** `GeoPort-ubuntu-v5.2.0.zip`
+   - **Windows 10 / 11 (x64):** `GeoPort-Windows-v5.2.1.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from the Microsoft Store so Windows can talk to your iPhone)*
+   - **macOS Apple Silicon (M1–M4):** `GeoPort-arm-v5.2.1.dmg`
+   - **macOS Intel:** `GeoPort-x86-v5.2.1.dmg`
+   - **Ubuntu Linux / Headless LXC:** `GeoPort-ubuntu-v5.2.1.zip`
 2. **Open GeoPort** — your browser opens `http://localhost:54321` automatically.
 3. **Want GeoPort on your phone?** Click **Install GeoPort iOS** to put the untethered app straight onto your iPhone!
 4. **Simulating from Desktop?** Pick your iPhone from the dropdown (USB or WiFi), click **Connect**, click anywhere on the map, and hit **Simulate** (click **Stop GPS** anytime to restore your real GPS).
