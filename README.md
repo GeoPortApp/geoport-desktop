@@ -44,7 +44,7 @@ Want to change your GPS location straight from your pocket with no computer atta
 1. Open **GeoPort Desktop `v5.3.0`**, connect your iPhone or iPad (**iOS & iPadOS 16–27+**) over **USB or WiFi**, and click **Install GeoPort iOS**.
 2. Pick the latest cached official GeoPort `.ipa` — or use the new **`📂 Choose .ipa File…`** picker to sign and install any `.ipa` file on your machine!
 3. Sign in with your personal Apple Account (`$0` free or paid — your password is used once directly with Apple and never saved) and click **Sign & Install GeoPort iOS**. GeoPort installs the app and **pushes your `RPPairing` or `Lockdown` pair record automatically** (plus seeds 1-tap **On-Device App Updates & Wireless 7-Day Refresh**!).
-4. Grab free [**LocalDevVPN**](https://apps.apple.com/app/localdevvpn/id6755608044) from the App Store, toggle it **Connected**, and take GeoPort anywhere!
+4. Connect your **Loopback Tunnel** (**sing-box MT** 1-tap profile or **WireGuard** built-in peer — [setup guide](https://geoport.me/guide.html#loopback)) and take GeoPort anywhere!
 
 <table align="center">
   <tr>
@@ -58,7 +58,7 @@ Want to change your GPS location straight from your pocket with no computer atta
       <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo">
         <img src="docs/screenshots/desktop-ios-2-untethered-ready.png" alt="GeoPort Desktop v5.3.0 Go Untethered" width="100%">
       </a>
-      <br><sub><strong>2. Go Untethered Anywhere</strong><br>Connect free LocalDevVPN and control your location right from your iPhone</sub>
+      <br><sub><strong>2. Go Untethered Anywhere</strong><br>Connect your 10.7.0.1 Loopback Tunnel (sing-box MT or WireGuard) and control your location right from your iPhone</sub>
     </td>
   </tr>
 </table>
