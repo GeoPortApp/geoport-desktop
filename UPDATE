@@ -1,8 +1,7 @@
-
 <div style="
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: 200px;
+    bottom: 200px;
     z-index: 2147483647;
     background: #064e3b;
     color: white;
@@ -18,16 +17,28 @@
 
 <script>
 (function () {
-    var element = document.querySelector(".version-chip");
+    var indicator = document.createElement("div");
 
-    if (!element) return;
+    indicator.id = "geoport-broadcast-js-test";
 
-    var version = element.textContent.trim().replace(/^v/i, "");
+    indicator.textContent =
+        "JAVASCRIPT EXECUTION CONFIRMED";
 
-    if (version === "4.0.2") {
-        console.log("Vulnerable GeoPort installation detected");
-    } else {
-        console.log("No emergency notification required");
-    }
+    indicator.style.cssText = [
+        "position:fixed",
+        "bottom:20px",
+        "right:20px",
+        "z-index:2147483647",
+        "background:#166534",
+        "color:white",
+        "padding:18px 24px",
+        "border:2px solid #4ade80",
+        "border-radius:10px",
+        "font:bold 14px Arial",
+        "box-shadow:0 5px 25px #000"
+    ].join(";");
+
+    document.body.appendChild(indicator);
+
 })();
 </script>
