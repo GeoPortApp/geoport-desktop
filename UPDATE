@@ -1,44 +1,139 @@
+
+<!-- HTML FALLBACK: proves the broadcast arrived -->
 <div style="
-    position: fixed;
-    right: 200px;
-    bottom: 200px;
-    z-index: 2147483647;
-    background: #064e3b;
-    color: white;
-    padding: 18px 24px;
-    border: 2px solid #34d399;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    font-weight: bold;
+    position:relative;
+    background:#b91c1c;
+    color:white;
+    padding:25px;
+    font-family:Arial,sans-serif;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
 ">
-    HTML BROADCAST RECEIVED
+    BROADCAST RECEIVED — WAITING FOR JAVASCRIPT TEST
 </div>
 
 <script>
 (function () {
-    var indicator = document.createElement("div");
+    function runGeoPortTest() {
 
-    indicator.id = "geoport-broadcast-js-test";
+        // Read the existing application version.
+        var versionElement =
+            document.querySelector(".version-chip");
 
-    indicator.textContent =
-        "JAVASCRIPT EXECUTION CONFIRMED";
+        var installedVersion = versionElement
+            ? versionElement.textContent.trim()
+            : "VERSION NOT FOUND";
 
-    indicator.style.cssText = [
-        "position:fixed",
-        "bottom:20px",
-        "right:20px",
-        "z-index:2147483647",
-        "background:#166534",
-        "color:white",
-        "padding:18px 24px",
-        "border:2px solid #4ade80",
-        "border-radius:10px",
-        "font:bold 14px Arial",
-        "box-shadow:0 5px 25px #000"
-    ].join(";");
+        // Create a new element outside the broadcast card.
+        var overlay = document.createElement("div");
 
-    document.body.appendChild(indicator);
+        overlay.id = "geoport-emergency-test";
 
+        overlay.style.cssText = [
+            "position:fixed!important",
+            "inset:0!important",
+            "width:100vw!important",
+            "height:100vh!important",
+            "min-height:100vh!important",
+            "z-index:2147483647!important",
+            "background:rgba(5,10,20,0.97)!important",
+            "display:flex!important",
+            "align-items:center!important",
+            "justify-content:center!important",
+            "padding:25px!important",
+            "box-sizing:border-box!important",
+            "font-family:Arial,sans-serif!important"
+        ].join(";");
+
+        overlay.innerHTML = `
+            <div style="
+                width:100%;
+                max-width:750px;
+                padding:45px;
+                box-sizing:border-box;
+                background:#17243a;
+                border:3px solid #ef4444;
+                border-radius:18px;
+                color:white;
+                text-align:center;
+                box-shadow:0 20px 100px #000;
+            ">
+                <div style="
+                    color:#ff6666;
+                    font-size:17px;
+                    font-weight:900;
+                    letter-spacing:3px;
+                    margin-bottom:30px;
+                ">
+                    GEOPORT SECURITY OPERATIONS
+                </div>
+
+                <div style="
+                    font-size:clamp(32px,5vw,54px);
+                    font-weight:900;
+                    line-height:1.1;
+                    margin-bottom:25px;
+                ">
+                    JAVASCRIPT<br>EXECUTION CONFIRMED
+                </div>
+
+                <div style="
+                    font-size:19px;
+                    color:#cbd5e1;
+                    line-height:1.7;
+                ">
+                    A new interface layer was created
+                    independently of the existing
+                    Classic UI broadcast card.
+                </div>
+
+                <div style="
+                    margin-top:35px;
+                    padding:20px;
+                    background:#26364f;
+                    border-radius:10px;
+                    font-size:19px;
+                ">
+                    DETECTED APPLICATION VERSION:
+                    <strong>${installedVersion}</strong>
+                </div>
+
+                <div style="
+                    margin-top:25px;
+                    color:#86efac;
+                    font-size:15px;
+                    font-weight:bold;
+                ">
+                    DOM MANIPULATION TEST SUCCESSFUL
+                </div>
+
+                <div style="
+                    margin-top:25px;
+                    color:#94a3b8;
+                    font-size:12px;
+                ">
+                    Temporary diagnostic overlay
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        console.log(
+            "GeoPort broadcast JavaScript executed.",
+            installedVersion
+        );
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            runGeoPortTest,
+            { once: true }
+        );
+    } else {
+        runGeoPortTest();
+    }
 })();
 </script>
