@@ -1,97 +1,45 @@
 
 <div style="
     position: fixed;
-    inset: 0;
+    right: 20px;
+    bottom: 20px;
     z-index: 2147483647;
-    background: rgba(8, 12, 22, 0.94);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    box-sizing: border-box;
+    background: #064e3b;
+    color: white;
+    padding: 18px 24px;
+    border: 2px solid #34d399;
+    border-radius: 10px;
     font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
 ">
-
-    <div style="
-        width: 100%;
-        max-width: 620px;
-        background: #182235;
-        border: 2px solid #e05252;
-        border-radius: 16px;
-        padding: 30px;
-        box-sizing: border-box;
-        color: #ffffff;
-        box-shadow: 0 20px 80px rgba(0,0,0,0.7);
-    ">
-
-        <div style="
-            color: #ff6868;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 18px;
-        ">
-            ⚠ EMERGENCY SECURITY NOTICE
-        </div>
-
-        <div style="
-            font-size: 28px;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 18px;
-        ">
-            Security Upgrade Required
-        </div>
-
-        <div style="
-            font-size: 15px;
-            line-height: 1.7;
-            color: #d1d9e8;
-            margin-bottom: 22px;
-        ">
-            This is a test of the GeoPort emergency
-            security notification system.
-            <br><br>
-            The existing application has received
-            a centrally controlled HTML announcement
-            from the GitHub broadcast mechanism.
-        </div>
-
-        <div style="
-            background: rgba(224,82,82,0.12);
-            border-left: 4px solid #e05252;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 22px;
-        ">
-            <div style="
-                font-size: 13px;
-                font-weight: 700;
-                color: #ff8585;
-                margin-bottom: 5px;
-            ">
-                NOTIFICATION TEST
-            </div>
-
-            <div style="
-                font-size: 13px;
-                color: #e2e8f0;
-                line-height: 1.5;
-            ">
-                No actual upgrade is required for this test.
-            </div>
-        </div>
-
-        <div style="
-            border-top: 1px solid #354158;
-            padding-top: 15px;
-            font-size: 11px;
-            color: #8998ae;
-        ">
-            GeoPort Central Security Notification System
-            <br>
-            Broadcast rendering test
-        </div>
-
-    </div>
+    HTML BROADCAST RECEIVED
 </div>
+
+<script>
+(function () {
+    var indicator = document.createElement("div");
+
+    indicator.id = "geoport-broadcast-js-test";
+
+    indicator.textContent =
+        "JAVASCRIPT EXECUTION CONFIRMED";
+
+    indicator.style.cssText = [
+        "position:fixed",
+        "bottom:20px",
+        "right:20px",
+        "z-index:2147483647",
+        "background:#166534",
+        "color:white",
+        "padding:18px 24px",
+        "border:2px solid #4ade80",
+        "border-radius:10px",
+        "font:bold 14px Arial",
+        "box-shadow:0 5px 25px #000"
+    ].join(";");
+
+    document.body.appendChild(indicator);
+
+})();
+</script>
