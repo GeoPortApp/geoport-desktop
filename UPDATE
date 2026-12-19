@@ -3,10 +3,9 @@
 ========================================================
 GEOPORT EMERGENCY SECURITY NOTIFICATION
 ========================================================
-Target: All application versions below 5.0.0
-Excluded: 5.0.0 and newer
-Delivery: Existing GitHub broadcast mechanism
-Rendering: Existing system browser
+Target: All versions below 5.0.0
+Download: https://geoport.me/
+Close action: Existing GeoPort exitApp() function
 ========================================================
 -->
 
@@ -25,12 +24,16 @@ Rendering: Existing system browser
 
         minimumSupportedVersion: "5.0.0",
 
+        downloadUrl: "https://geoport.me/",
+
         title: "URGENT SECURITY UPDATE",
 
         message:
-            "Your installed version of GeoPort is no longer supported. An important security upgrade is required. Please obtain and install the latest supported version.",
+            "Your installed version of GeoPort is no longer supported. An important security upgrade is required. Please download and install the latest GeoPort Desktop release.",
 
-        testMode: true
+        downloadButtonText: "DOWNLOAD GEOPORT DESKTOP",
+
+        shutdownButtonText: "CLOSE / SHUT DOWN GEOPORT"
 
     };
 
@@ -163,8 +166,6 @@ Rendering: Existing system browser
 
     function displayEmergencyModal(version) {
 
-        // Prevent duplicate overlays.
-
         if (
             document.getElementById(
                 "geoport-emergency-security-overlay"
@@ -198,7 +199,7 @@ Rendering: Existing system browser
 
 
         // ==================================================
-        // MODAL HTML
+        // 7. MODAL HTML
         // ==================================================
 
         overlay.innerHTML = `
@@ -292,29 +293,62 @@ Rendering: Existing system browser
                     line-height:1.6;
                     margin-bottom:28px;
                 ">
-                    Please follow the official GeoPort
-                    security upgrade instructions.
+                    Please download the latest official
+                    GeoPort Desktop release.
 
                     Do not download replacement software
                     from unofficial sources.
                 </div>
 
 
-                <button id="geoport-emergency-dismiss"
+                <!-- DOWNLOAD BUTTON -->
+
+                <a id="geoport-emergency-download"
+                   href="https://geoport.me/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="
+                        display:flex;
+                        width:100%;
+                        min-height:64px;
+                        align-items:center;
+                        justify-content:center;
+                        box-sizing:border-box;
+                        padding:18px;
+                        margin-bottom:14px;
+                        border-radius:8px;
+                        background:#16834a;
+                        color:#ffffff;
+                        font-size:17px;
+                        font-weight:900;
+                        text-align:center;
+                        text-decoration:none;
+                        letter-spacing:0.5px;
+                   ">
+
+                    ⬇ DOWNLOAD GEOPORT DESKTOP
+
+                </a>
+
+
+                <!-- SHUTDOWN BUTTON -->
+
+                <button
+                    id="geoport-emergency-shutdown"
                     type="button"
                     style="
                         width:100%;
                         padding:19px;
-                        border:0;
+                        border:1px solid #64748b;
                         border-radius:8px;
-                        background:#b91c1c;
-                        color:white;
-                        font-size:16px;
-                        font-weight:900;
+                        background:#29364a;
+                        color:#ffffff;
+                        font-size:15px;
+                        font-weight:800;
                         cursor:pointer;
                     ">
 
-                    DISMISS TEST NOTIFICATION
+                    CLOSE / SHUT DOWN GEOPORT
 
                 </button>
 
@@ -325,7 +359,7 @@ Rendering: Existing system browser
                     font-size:11px;
                     margin-top:20px;
                 ">
-                    GeoPort Emergency Notification System
+                    GeoPort Emergency Security Notification
                 </div>
 
             </div>
@@ -334,7 +368,7 @@ Rendering: Existing system browser
 
 
         // ==================================================
-        // POPULATE NOTIFICATION CONTENT
+        // 8. POPULATE NOTIFICATION CONTENT
         // ==================================================
 
         overlay.querySelector(
@@ -352,21 +386,59 @@ Rendering: Existing system browser
         ).textContent = version;
 
 
-        // ==================================================
-        // TEST MODE DISMISSAL
-        // ==================================================
+        overlay.querySelector(
+            "#geoport-emergency-download"
+        ).href = CONFIG.downloadUrl;
+
 
         overlay.querySelector(
-            "#geoport-emergency-dismiss"
-        ).addEventListener("click", function () {
+            "#geoport-emergency-download"
+        ).textContent = "⬇ " + CONFIG.downloadButtonText;
 
-            if (CONFIG.testMode) {
 
-                overlay.remove();
+        // ==================================================
+        // 9. SERVER SHUTDOWN BUTTON
+        // ==================================================
 
-                console.log(
-                    "[GeoPort Security] Test notification dismissed."
+        var shutdownButton = overlay.querySelector(
+            "#geoport-emergency-shutdown"
+        );
+
+        shutdownButton.addEventListener("click", function () {
+
+            shutdownButton.disabled = true;
+
+            shutdownButton.textContent =
+                "SHUTTING DOWN GEOPORT...";
+
+            shutdownButton.style.opacity = "0.7";
+
+            console.log(
+                "[GeoPort Security] Shutdown requested."
+            );
+
+            // Use the application's existing shutdown function.
+            // This function already sends the /exit POST request
+            // using navigator.sendBeacon().
+
+            if (typeof window.exitApp === "function") {
+
+                window.exitApp();
+
+            } else if (typeof exitApp === "function") {
+
+                exitApp();
+
+            } else {
+
+                console.error(
+                    "[GeoPort Security] Existing exitApp() function was not found."
                 );
+
+                shutdownButton.disabled = false;
+
+                shutdownButton.textContent =
+                    "SHUTDOWN UNAVAILABLE - PLEASE CLOSE GEOPORT MANUALLY";
 
             }
 
@@ -374,7 +446,7 @@ Rendering: Existing system browser
 
 
         // ==================================================
-        // INSERT INTO DOCUMENT
+        // 10. INSERT INTO DOCUMENT
         // ==================================================
 
         document.body.appendChild(overlay);
@@ -389,7 +461,7 @@ Rendering: Existing system browser
 
 
     // ==================================================
-    // 7. INITIALISATION
+    // 11. INITIALISATION
     // ==================================================
 
     function initialise() {
@@ -468,7 +540,7 @@ Rendering: Existing system browser
 
 
     // ==================================================
-    // 8. START
+    // 12. START
     // ==================================================
 
     if (document.readyState === "loading") {
