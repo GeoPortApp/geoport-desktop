@@ -25,21 +25,13 @@ Download the latest installer from **[GitHub Releases](https://github.com/GeoPor
 
 ### 🎁 Free Core, 3-Day Free PRO Trial & Unified GeoPort PRO
 
-Every download includes a **generous `$0` Free tier** (USB & Wi-Fi spoofing, 4-Step Untethered iOS App Installer, street routing, GPX preview & export, 112+ Global Hotspots, Australian Fuel Finder, and 4 Free Studio Themes) plus a **built-in 3-Day Free PRO Trial per iPhone** so you can test every PRO feature before upgrading.
+Every download includes a **generous Free Core tier** (USB & Wi-Fi spoofing, 4-Step Untethered iOS App Installer, street routing, GPX preview & export, 112+ Global Hotspots, Australian Fuel Finder, and 4 Free Studio Themes) plus a **built-in 3-Day Free PRO Trial per connected iPhone** so you can explore every PRO feature before upgrading.
 
-**One Unified Pass unlocks both Untethered iOS and Desktop on unlimited computers:**
-- **Licensed per iPhone:** Use your PRO pass across as many Windows, macOS, and Linux computers as you like.
-- **Existing iOS PRO holders included free:** Connect your already-licensed iPhone and GeoPort Desktop `v5.4.0` unlocks PRO automatically at `$0` extra cost.
-- **One-Time Pass by default:** No forced auto-renewal, with an instant PRO Pass Key and scannable QR Card.
-
-| Pass Tier | Price (iOS + Unlimited Computers) | Included iPhones | Extra iPhone (`+75%` Each) | Multi-iPhone Examples |
-|---|---|---|---|---|
-| **24-Hour Day** | **`$1.99`** | 1 iPhone | `+$1.49` / extra iPhone | 2 iPhones `$3.48` · 3 iPhones `$4.97` |
-| **7-Day Weekly** | **`$2.99`** | 1 iPhone | `+$2.24` / extra iPhone | 2 iPhones `$5.23` · 3 iPhones `$7.47` |
-| **30-Day Monthly** | **`$5.99`** | 1 iPhone | `+$4.49` / extra iPhone | 2 iPhones `$10.48` · 3 iPhones `$14.97` |
-| **12-Month Annual** | **`$14.99`** | **2 iPhones included** | `+$11.24` (3rd/4th iPhone) | 3 iPhones `$26.23` |
-| **Fleet 5 (Annual)** | **`$29.99 / yr`** | **5 iPhones** | Best for families & testers | `$6.00 / iPhone / year` |
-| **Fleet 10 (Annual)** | **`$49.99 / yr`** | **10 iPhones** | Best for teams & labs | `$5.00 / iPhone / year` |
+- **Free Core Included:** Core USB & Wi-Fi location simulation, 4-Step Untethered iOS Installer, single-destination street routes, GPX preview & export, 112+ Global Hotspots, Australian Fuel Finder, and 4 Free Studio Themes.
+- **GeoPort PRO Unlocks:** Real OpenStreetMap traffic lights and posted road speed limit pacing, 360° analog joystick and Xbox/PlayStation/Bluetooth gamepad steering, natural motion dynamics & corner braking, multi-stop `A -> B -> C` itineraries with dwell timers, Smart Travel Cooldown guardrails, 10 PRO Studio Themes, and 2-way Desktop <-> iOS Cloud Sync.
+- **One Unified Pass for iOS + Unlimited Computers:** Every GeoPort PRO pass is licensed per iPhone and unlocks both untethered GeoPort for iOS and GeoPort Desktop across unlimited Windows, macOS, and Linux computers.
+- **Existing iOS PRO Holders Included Free:** Connect your already-licensed iPhone and GeoPort Desktop `v5.4.0` unlocks PRO automatically at no extra cost.
+- **Flexible One-Time Passes:** Day, Weekly, Monthly, Annual (multi-iPhone), and Fleet options with no forced auto-renewal, plus an instant PRO Pass Key and scannable QR Card. View current pass options at **[geoport.me](https://geoport.me/)**.
 
 ### 📸 GeoPort Desktop `v5.4.0` Screenshots
 
@@ -73,7 +65,7 @@ Explore the full visual tour at **[geoport.me/whats-new.html](https://geoport.me
 
 - **🎨 14 Color Themes & Lighter Slate-Navy HUD:** Switch instantly across Dark, Slate, and Daylight themes.
 - **🕹️ Look-Before-You-Leap Joystick & Smart Travel Cooldown:** Preview distance and travel time before teleporting, with adjustable cooldown modes and quick-adjust pills.
-- **🌍 112 Global Hotspots, Shared Routes & 20 Languages:** Browse curated landmarks, share `geoport://` links and `.gpx` tracks, and use 1-tap on-device updates.
+- **🌍 112 Global Hotspots, Shared Routes & 20 Built-In Languages:** Browse curated landmarks, share `geoport://` links and `.gpx` tracks, use 1-tap on-device updates, and switch cleanly across 20 native languages (*English, Español, Português, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Türkçe, العربية, हिन्दी, ไทย, Tiếng Việt, Bahasa Indonesia, Bahasa Melayu, 日本語, 한국어, 简体中文, 繁體中文*).
 - **⛽ Region-Smart Australian Fuel Finder:** Clean, unstacked live fuel price pills across Australia.
 
 | Slate-Navy HUD & Preview-First Joystick | 14 Curated Dark, Slate & Daylight Themes |

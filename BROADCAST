@@ -1,14 +1,3 @@
-
-<!--
-========================================================
-GEOPORT EMERGENCY SECURITY NOTIFICATION
-========================================================
-Target: All versions below 5.0.0
-Download: https://geoport.me/
-Close action: Existing GeoPort exitApp() function
-========================================================
--->
-
 <script>
 (function () {
 
