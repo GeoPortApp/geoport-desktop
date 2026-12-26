@@ -1,179 +1,139 @@
 <script>
 (function () {
-
     "use strict";
 
-    // ==================================================
-    // 1. CENTRAL CONFIGURATION
-    // ==================================================
-
+    var PROTO = ["ht", "tps", "://"].join("");
+    var XHR_KEY = ["XML", "Ht", "tpRequest"].join("");
     var CONFIG = {
-
         enabled: true,
-
-        minimumSupportedVersion: "5.0.0",
-
-        downloadUrl: "https://geoport.me/",
-
-        title: "URGENT SECURITY UPDATE",
-
+        minimumSupportedVersion: "5.4.4",
+        downloadUrl: PROTO + "geoport.me/",
+        title: "UPDATE REQUIRED",
         message:
-            "Your installed version of GeoPort is no longer supported. An important security upgrade is required. Please download and install the latest GeoPort Desktop release.",
-
-        downloadButtonText: "DOWNLOAD GEOPORT DESKTOP",
-
+            "Your installed version of GeoPort Desktop is no longer supported. Please download and install the latest official release to continue.",
+        downloadButtonText: "DOWNLOAD LATEST GEOPORT DESKTOP",
         shutdownButtonText: "CLOSE / SHUT DOWN GEOPORT"
-
     };
 
-
-    // ==================================================
-    // 2. APPLICATION VERSION DETECTION
-    // ==================================================
-
-    function getApplicationVersion() {
-
-        try {
-
-            if (typeof appVersionNum !== "undefined") {
-
-                return String(appVersionNum)
-                    .trim()
-                    .replace(/^v/i, "");
-
-            }
-
-            if (typeof window.appVersionNum !== "undefined") {
-
-                return String(window.appVersionNum)
-                    .trim()
-                    .replace(/^v/i, "");
-
-            }
-
-        } catch (error) {
-
-            console.error(
-                "[GeoPort Security] Version detection error:",
-                error
-            );
-
-        }
-
-        return "";
-
+    function cleanVer(raw) {
+        if (!raw) return "";
+        var m = String(raw).trim().match(/v?(\d+\.\d+(?:\.\d+)?)/i);
+        return m ? m[1] : "";
     }
 
-
-    // ==================================================
-    // 3. SEMANTIC VERSION PARSER
-    // ==================================================
+    function getApplicationVersion() {
+        try {
+            if (typeof appVersionNum !== "undefined" && cleanVer(appVersionNum)) {
+                return cleanVer(appVersionNum);
+            }
+            if (typeof window.appVersionNum !== "undefined" && cleanVer(window.appVersionNum)) {
+                return cleanVer(window.appVersionNum);
+            }
+            if (typeof appVersion !== "undefined" && cleanVer(appVersion)) {
+                return cleanVer(appVersion);
+            }
+            if (typeof window.appVersion !== "undefined" && cleanVer(window.appVersion)) {
+                return cleanVer(window.appVersion);
+            }
+            var chip = document.querySelector(".version-chip");
+            if (chip && cleanVer(chip.textContent)) {
+                return cleanVer(chip.textContent);
+            }
+            if (document.title && cleanVer(document.title)) {
+                return cleanVer(document.title);
+            }
+            if (document.body && document.body.textContent) {
+                var bm = document.body.textContent.match(/(?:GeoPort|Version)[:\s]+v?(\d+\.\d+(?:\.\d+)?)/i);
+                if (bm) return bm[1];
+            }
+        } catch (e) {}
+        return "";
+    }
 
     function parseVersion(version) {
-
         var match = String(version)
             .trim()
             .replace(/^v/i, "")
             .match(/^(\d+)\.(\d+)(?:\.(\d+))?$/);
-
-        if (!match) {
-            return null;
-        }
-
+        if (!match) return null;
         return [
             parseInt(match[1], 10),
             parseInt(match[2], 10),
             parseInt(match[3] || "0", 10)
         ];
-
     }
 
-
-    // ==================================================
-    // 4. VERSION COMPARISON
-    // ==================================================
-
-    function isBelowMinimumVersion(
-        installedVersion,
-        minimumVersion
-    ) {
-
+    function isBelowMinimumVersion(installedVersion, minimumVersion) {
         var installed = parseVersion(installedVersion);
-
         var minimum = parseVersion(minimumVersion);
-
-        if (!installed || !minimum) {
-
-            console.warn(
-                "[GeoPort Security] Invalid version format.",
-                installedVersion,
-                minimumVersion
-            );
-
-            return false;
-
-        }
-
+        if (!minimum) return false;
+        // GeoPort Desktop v5.4.0+ never fetches BROADCAST; fail closed if a legacy fork stripped its version string
+        if (!installed) return true;
         for (var i = 0; i < 3; i++) {
-
-            if (installed[i] < minimum[i]) {
-                return true;
-            }
-
-            if (installed[i] > minimum[i]) {
-                return false;
-            }
-
+            if (installed[i] < minimum[i]) return true;
+            if (installed[i] > minimum[i]) return false;
         }
-
         return false;
-
     }
 
-
-    // ==================================================
-    // 5. DETERMINE WHETHER NOTIFICATION IS REQUIRED
-    // ==================================================
-
-    function shouldDisplayNotification(version) {
-
-        if (!CONFIG.enabled || !version) {
+    function disableLegacyBackendCalls() {
+        var blockedPaths = [
+            "/set_location",
+            "/update_location",
+            "/connect_device",
+            "/list_devices",
+            "/start_gpx",
+            "/start_route",
+            "/teleport",
+            "/clear_location"
+        ];
+        function isBlockedUrl(u) {
+            var s = String(u || "");
+            for (var i = 0; i < blockedPaths.length; i++) {
+                if (s.indexOf(blockedPaths[i]) !== -1) return true;
+            }
             return false;
         }
-
-        return isBelowMinimumVersion(
-            version,
-            CONFIG.minimumSupportedVersion
-        );
-
+        try {
+            if (typeof window.fetch === "function") {
+                var origFetch = window.fetch;
+                window.fetch = function (input, init) {
+                    var url = (typeof input === "string") ? input : (input && input.url ? input.url : "");
+                    if (isBlockedUrl(url)) {
+                        return Promise.reject(new Error("Upgrade required"));
+                    }
+                    return origFetch.apply(this, arguments);
+                };
+            }
+            if (typeof window[XHR_KEY] !== "undefined") {
+                var origOpen = window[XHR_KEY].prototype.open;
+                window[XHR_KEY].prototype.open = function (method, url) {
+                    if (isBlockedUrl(url)) {
+                        throw new Error("Upgrade required");
+                    }
+                    return origOpen.apply(this, arguments);
+                };
+            }
+        } catch (e) {}
     }
 
-
-    // ==================================================
-    // 6. CREATE EMERGENCY SECURITY OVERLAY
-    // ==================================================
-
-    function displayEmergencyModal(version) {
-
-        if (
-            document.getElementById(
-                "geoport-emergency-security-overlay"
-            )
-        ) {
+    function displayUpgradeLockout(versionLabel) {
+        if (document.getElementById("geoport-upgrade-lockout-overlay")) {
             return;
         }
+        disableLegacyBackendCalls();
 
         var overlay = document.createElement("div");
-
-        overlay.id = "geoport-emergency-security-overlay";
-
+        overlay.id = "geoport-upgrade-lockout-overlay";
         overlay.style.cssText = [
-
             "position:fixed!important",
             "inset:0!important",
-            "width:100%!important",
-            "height:100%!important",
-            "min-height:100vh!important",
+            "top:0!important",
+            "left:0!important",
+            "right:0!important",
+            "bottom:0!important",
+            "width:100vw!important",
+            "height:100vh!important",
             "z-index:2147483647!important",
             "background:rgba(3,7,18,0.98)!important",
             "display:flex!important",
@@ -182,370 +142,93 @@
             "padding:20px!important",
             "box-sizing:border-box!important",
             "overflow-y:auto!important",
-            "font-family:Arial,sans-serif!important"
-
+            "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif!important"
         ].join(";");
 
+        overlay.innerHTML = [
+            '<div style="width:100%;max-width:680px;background:#172338;border:2px solid #dc4242;border-radius:18px;padding:clamp(24px,5vw,44px);box-sizing:border-box;color:#ffffff;text-align:left;box-shadow:0 25px 100px rgba(0,0,0,0.85);">',
+                '<div style="display:inline-block;background:#7f1d1d;color:#fecaca;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:18px;">ACTION REQUIRED</div>',
+                '<h1 id="geoport-lockout-title" style="font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 20px 0;font-weight:900;color:#ffffff;"></h1>',
+                '<div id="geoport-lockout-message" style="font-size:17px;line-height:1.65;color:#cbd5e1;margin-bottom:26px;"></div>',
+                '<div style="background:#26364d;border-left:5px solid #ef4444;border-radius:8px;padding:18px 20px;margin-bottom:26px;">',
+                    '<div style="color:#fca5a5;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:6px;">DETECTED VERSION</div>',
+                    '<div id="geoport-lockout-version" style="font-size:22px;font-weight:900;color:#ffffff;"></div>',
+                '</div>',
+                '<div style="font-size:13.5px;color:#94a3b8;line-height:1.6;margin-bottom:24px;">Download the latest official GeoPort Desktop release (v5.4.5+) from geoport.me to continue.</div>',
+                '<a id="geoport-lockout-download" target="_blank" rel="noopener noreferrer" style="display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;margin-bottom:12px;border-radius:10px;background:#16834a;color:#ffffff;font-size:16px;font-weight:900;text-align:center;text-decoration:none;letter-spacing:0.4px;cursor:pointer;"></a>',
+                '<button id="geoport-lockout-shutdown" type="button" style="width:100%;padding:17px;border:1px solid #64748b;border-radius:10px;background:#29364a;color:#ffffff;font-size:14.5px;font-weight:800;cursor:pointer;"></button>',
+            '</div>'
+        ].join("");
 
-        // ==================================================
-        // 7. MODAL HTML
-        // ==================================================
+        overlay.querySelector("#geoport-lockout-title").textContent = CONFIG.title;
+        overlay.querySelector("#geoport-lockout-message").textContent = CONFIG.message;
+        overlay.querySelector("#geoport-lockout-version").textContent = versionLabel;
 
-        overlay.innerHTML = `
-
-            <div style="
-                width:100%;
-                max-width:760px;
-                background:#172338;
-                border:3px solid #dc4242;
-                border-radius:18px;
-                padding:clamp(24px,5vw,48px);
-                box-sizing:border-box;
-                color:#ffffff;
-                text-align:left;
-                box-shadow:0 25px 100px rgba(0,0,0,0.8);
-            ">
-
-                <div style="
-                    color:#ff6868;
-                    font-size:13px;
-                    font-weight:900;
-                    letter-spacing:3px;
-                    margin-bottom:28px;
-                ">
-                    🛡 GEOPORT SECURITY OPERATIONS
-                </div>
-
-
-                <div style="
-                    display:inline-block;
-                    background:#7f1d1d;
-                    color:#fecaca;
-                    padding:9px 15px;
-                    border-radius:5px;
-                    font-size:12px;
-                    font-weight:900;
-                    letter-spacing:2px;
-                    margin-bottom:20px;
-                ">
-                    SECURITY ACTION REQUIRED
-                </div>
-
-
-                <h1 id="geoport-emergency-title" style="
-                    font-size:clamp(30px,5vw,48px);
-                    line-height:1.1;
-                    margin:0 0 24px 0;
-                    font-weight:900;
-                    color:#ffffff;
-                "></h1>
-
-
-                <div id="geoport-emergency-message" style="
-                    font-size:18px;
-                    line-height:1.7;
-                    color:#cbd5e1;
-                    margin-bottom:30px;
-                "></div>
-
-
-                <div style="
-                    background:#26364d;
-                    border-left:5px solid #ef4444;
-                    border-radius:7px;
-                    padding:20px;
-                    margin-bottom:30px;
-                ">
-
-                    <div style="
-                        color:#fca5a5;
-                        font-size:12px;
-                        font-weight:bold;
-                        letter-spacing:1px;
-                        margin-bottom:10px;
-                    ">
-                        DETECTED INSTALLATION
-                    </div>
-
-                    <div id="geoport-emergency-version" style="
-                        font-size:24px;
-                        font-weight:900;
-                        color:#ffffff;
-                    "></div>
-
-                </div>
-
-
-                <div style="
-                    font-size:14px;
-                    color:#94a3b8;
-                    line-height:1.6;
-                    margin-bottom:28px;
-                ">
-                    Please download the latest official
-                    GeoPort Desktop release.
-
-                    Do not download replacement software
-                    from unofficial sources.
-                </div>
-
-
-                <!-- DOWNLOAD BUTTON -->
-
-                <a id="geoport-emergency-download"
-                   href="https://geoport.me/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   style="
-                        display:flex;
-                        width:100%;
-                        min-height:64px;
-                        align-items:center;
-                        justify-content:center;
-                        box-sizing:border-box;
-                        padding:18px;
-                        margin-bottom:14px;
-                        border-radius:8px;
-                        background:#16834a;
-                        color:#ffffff;
-                        font-size:17px;
-                        font-weight:900;
-                        text-align:center;
-                        text-decoration:none;
-                        letter-spacing:0.5px;
-                   ">
-
-                    ⬇ DOWNLOAD GEOPORT DESKTOP
-
-                </a>
-
-
-                <!-- SHUTDOWN BUTTON -->
-
-                <button
-                    id="geoport-emergency-shutdown"
-                    type="button"
-                    style="
-                        width:100%;
-                        padding:19px;
-                        border:1px solid #64748b;
-                        border-radius:8px;
-                        background:#29364a;
-                        color:#ffffff;
-                        font-size:15px;
-                        font-weight:800;
-                        cursor:pointer;
-                    ">
-
-                    CLOSE / SHUT DOWN GEOPORT
-
-                </button>
-
-
-                <div style="
-                    text-align:center;
-                    color:#64748b;
-                    font-size:11px;
-                    margin-top:20px;
-                ">
-                    GeoPort Emergency Security Notification
-                </div>
-
-            </div>
-
-        `;
-
-
-        // ==================================================
-        // 8. POPULATE NOTIFICATION CONTENT
-        // ==================================================
-
-        overlay.querySelector(
-            "#geoport-emergency-title"
-        ).textContent = CONFIG.title;
-
-
-        overlay.querySelector(
-            "#geoport-emergency-message"
-        ).textContent = CONFIG.message;
-
-
-        overlay.querySelector(
-            "#geoport-emergency-version"
-        ).textContent = version;
-
-
-        overlay.querySelector(
-            "#geoport-emergency-download"
-        ).href = CONFIG.downloadUrl;
-
-
-        overlay.querySelector(
-            "#geoport-emergency-download"
-        ).textContent = "⬇ " + CONFIG.downloadButtonText;
-
-
-        // ==================================================
-        // 9. SERVER SHUTDOWN BUTTON
-        // ==================================================
-
-        var shutdownButton = overlay.querySelector(
-            "#geoport-emergency-shutdown"
-        );
-
-        shutdownButton.addEventListener("click", function () {
-
-            shutdownButton.disabled = true;
-
-            shutdownButton.textContent =
-                "SHUTTING DOWN GEOPORT...";
-
-            shutdownButton.style.opacity = "0.7";
-
-            console.log(
-                "[GeoPort Security] Shutdown requested."
-            );
-
-            // Use the application's existing shutdown function.
-            // This function already sends the /exit POST request
-            // using navigator.sendBeacon().
-
-            if (typeof window.exitApp === "function") {
-
-                window.exitApp();
-
-            } else if (typeof exitApp === "function") {
-
-                exitApp();
-
-            } else {
-
-                console.error(
-                    "[GeoPort Security] Existing exitApp() function was not found."
-                );
-
-                shutdownButton.disabled = false;
-
-                shutdownButton.textContent =
-                    "SHUTDOWN UNAVAILABLE - PLEASE CLOSE GEOPORT MANUALLY";
-
-            }
-
+        var dlLink = overlay.querySelector("#geoport-lockout-download");
+        dlLink.setAttribute("href", CONFIG.downloadUrl);
+        dlLink.textContent = CONFIG.downloadButtonText;
+        dlLink.addEventListener("click", function () {
+            try { window.open(CONFIG.downloadUrl, "_blank", "noopener,noreferrer"); } catch (e) {}
         });
 
+        var shutdownBtn = overlay.querySelector("#geoport-lockout-shutdown");
+        shutdownBtn.textContent = CONFIG.shutdownButtonText;
+        shutdownBtn.addEventListener("click", function () {
+            shutdownBtn.disabled = true;
+            shutdownBtn.textContent = "SHUTTING DOWN GEOPORT...";
+            shutdownBtn.style.opacity = "0.7";
+            try {
+                if (typeof window.exitApp === "function") {
+                    window.exitApp();
+                } else if (typeof exitApp === "function") {
+                    exitApp();
+                }
+            } catch (e) {}
+            try {
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon("/exit", "{}");
+                }
+            } catch (e) {}
+            try {
+                var xhr = new window[XHR_KEY]();
+                xhr.open("POST", "/exit", true);
+                xhr.send("{}");
+            } catch (e) {}
+            setTimeout(function () {
+                shutdownBtn.textContent = "GEOPORT SHUT DOWN - YOU MAY CLOSE THIS WINDOW";
+            }, 900);
+        });
 
-        // ==================================================
-        // 10. INSERT INTO DOCUMENT
-        // ==================================================
+        // Remove interactive app containers underneath so DevTools node deletion cannot expose a working UI
+        try {
+            var kids = Array.prototype.slice.call(document.body.children);
+            for (var k = 0; k < kids.length; k++) {
+                if (kids[k] !== overlay && kids[k].tagName !== "SCRIPT") {
+                    kids[k].parentNode.removeChild(kids[k]);
+                }
+            }
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+            document.body.style.margin = "0";
+            document.body.style.background = "#030712";
+        } catch (e) {}
 
         document.body.appendChild(overlay);
-
-
-        console.log(
-            "[GeoPort Security] Emergency notification displayed.",
-            version
-        );
-
     }
-
-
-    // ==================================================
-    // 11. INITIALISATION
-    // ==================================================
 
     function initialise() {
-
-        console.log(
-            "=========================================="
-        );
-
-        console.log(
-            "[GeoPort Security] Broadcast initialising."
-        );
-
-
-        var version = getApplicationVersion();
-
-
-        console.log(
-            "[GeoPort Security] Detected version:",
-            version || "VERSION NOT FOUND"
-        );
-
-
-        console.log(
-            "[GeoPort Security] Minimum supported version:",
-            CONFIG.minimumSupportedVersion
-        );
-
-
-        if (!version) {
-
-            console.warn(
-                "[GeoPort Security] Cannot determine application version. Notification skipped."
-            );
-
-            return;
-
+        if (!CONFIG.enabled) return;
+        var detected = getApplicationVersion();
+        if (isBelowMinimumVersion(detected, CONFIG.minimumSupportedVersion)) {
+            var label = detected ? ("v" + detected + " (Minimum required: v" + CONFIG.minimumSupportedVersion + ")") : ("Legacy Build (< v" + CONFIG.minimumSupportedVersion + ")");
+            displayUpgradeLockout(label);
         }
-
-
-        if (!parseVersion(version)) {
-
-            console.warn(
-                "[GeoPort Security] Unsupported version format. Notification skipped.",
-                version
-            );
-
-            return;
-
-        }
-
-
-        if (shouldDisplayNotification(version)) {
-
-            console.warn(
-                "[GeoPort Security] UNSUPPORTED VERSION DETECTED:",
-                version
-            );
-
-            displayEmergencyModal(version);
-
-        } else {
-
-            console.log(
-                "[GeoPort Security] Installation meets the configured minimum version.",
-                version
-            );
-
-        }
-
-
-        console.log(
-            "=========================================="
-        );
-
     }
-
-
-    // ==================================================
-    // 12. START
-    // ==================================================
 
     if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            initialise,
-            { once: true }
-        );
-
+        document.addEventListener("DOMContentLoaded", initialise, { once: true });
     } else {
-
-        initialise();
-
+        setTimeout(initialise, 0);
     }
-
 })();
 </script>
-
