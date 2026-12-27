@@ -3,8 +3,8 @@
 **Self-contained desktop studio on Windows, macOS & Linux. Complete untethered freedom on iPhone & iPad.**
 
 [![GeoPort Website](https://img.shields.io/badge/Website-geoport.me-38bdf8?style=for-the-badge)](https://geoport.me)
-[![Download Desktop v6.0.0](https://img.shields.io/badge/Download_Desktop-v6.0.0-38bdf8?style=for-the-badge)](https://github.com/GeoPortApp/geoport-desktop/releases/latest)
-[![Untethered iOS App](https://img.shields.io/badge/GeoPort_for_iOS-v6.0.0-2dd4bf?style=for-the-badge)](https://geoport.me/ios.html)
+[![Download Desktop v6.0.1](https://img.shields.io/badge/Download_Desktop-v6.0.1-38bdf8?style=for-the-badge)](https://github.com/GeoPortApp/geoport-desktop/releases/latest)
+[![Untethered iOS App](https://img.shields.io/badge/GeoPort_for_iOS-v6.0.1-2dd4bf?style=for-the-badge)](https://geoport.me/ios.html)
 [![Virtual GPS PRO](https://img.shields.io/badge/Virtual_GPS-PRO_%E2%80%A2_Experimental-a855f7?style=for-the-badge)](https://geoport.me/guide.html#virtual-gps)
 [![112+ Global Hotspots](https://img.shields.io/badge/Catalog-112+_Hotspots-10b981?style=for-the-badge)](https://geoport.me/hotspots.html)
 [![Discord Community](https://img.shields.io/badge/Discord-Join_Community-818cf8?style=for-the-badge)](https://discord.gg/genRca55Nb)
@@ -17,10 +17,10 @@ Included with **every GeoPort PRO pass at no extra cost** (and available to test
 
 ### Three Flexible Connection Methods for PRO Members
 
-When GeoPort PRO (or an active PRO Trial) is unlocked on GeoPort Desktop `v6.0.0`, choose how you want to connect directly inside the **iOS Device** card *(Free-tier users automatically use standard USB/Wi-Fi Developer Tunnel simulation; when a trial expires and returns to Free, Virtual GPS and Desktop Server stop automatically)*:
+When GeoPort PRO (or an active PRO Trial) is unlocked on GeoPort Desktop `v6.0.1`, choose how you want to connect directly inside the **iOS Device** card *(Free-tier users automatically use standard USB/Wi-Fi Developer Tunnel simulation; when a trial expires and returns to Free, Virtual GPS and Desktop Server stop automatically)*:
 
 1. **🔌 Legacy (Software Simulation Only):** Standard USB or Wi-Fi Developer Tunnel (`RSD`) location simulation.
-2. **📱 Remote (Control GeoPort iOS Virtual GPS):** GeoPort for iOS `v6.0.0` runs On-Device Virtual GPS natively on your iPhone while you search places, draw multi-stop street routes, pick Australian Fuel stations, and adjust 3D Altitude wirelessly from GeoPort Desktop over Wi-Fi.
+2. **📱 Remote (Control GeoPort iOS Virtual GPS):** GeoPort for iOS `v6.0.1` runs On-Device Virtual GPS natively on your iPhone while you search places, draw multi-stop street routes, pick Australian Fuel stations, and adjust 3D Altitude wirelessly from GeoPort Desktop over Wi-Fi.
 3. **💻 Desktop Server (Computer Runs Directly as GPS Server):** Your computer presents itself directly to your iPhone as a Bluetooth or USB GPS accessory, **no GeoPort iOS app and no iOS Developer Mode required**:
    - **✅ Windows 10/11 & Linux:** Hardware-proven over built-in Bluetooth (`Windows 10/11`) and USB Bluetooth dongles (`Linux`), plus wired USB cable (`usb://auto`). *Note: On Windows and macOS, your computer advertises under its machine Bluetooth name (e.g. `NUC12`), whereas dedicated Linux USB Bluetooth dongles advertise as `GeoPort GPS`.*
    - **🧪 macOS Desktop Server (`Experimental`):** Wired USB cable (`usb://auto`) and `IOBluetooth` wireless pairing included in `GeoPort.app` as an **Experimental** release.
@@ -42,7 +42,7 @@ When teleporting farther than **`17 km` (`10.5 mi`)** from your physical locatio
 
 ---
 
-## 🖥️ GeoPort Desktop `v6.0.0` (Windows · macOS · Linux)
+## 🖥️ GeoPort Desktop `v6.0.1` (Windows · macOS · Linux)
 
 Download the latest installer from **[GitHub Releases](https://github.com/GeoPortApp/geoport-desktop/releases/latest)** (`Windows .exe`, `macOS Apple Silicon .dmg`, `macOS Intel .dmg`, or `Ubuntu Linux .zip`). No jailbreak, no kernel drivers, and no administrator elevation required.
 
@@ -61,7 +61,7 @@ Download the latest installer from **[GitHub Releases](https://github.com/GeoPor
 
 ---
 
-## 📱 GeoPort for iOS `v6.0.0` (Untethered iPhone & iPad, iOS 16 to iOS 27+)
+## 📱 GeoPort for iOS `v6.0.1` (Untethered iPhone & iPad, iOS 16 to iOS 27+)
 
 Explore the visual tour at **[geoport.me/whats-new.html](https://geoport.me/whats-new.html)** or read the step-by-step setup guide at **[geoport.me/guide.html](https://geoport.me/guide.html)**.
 
