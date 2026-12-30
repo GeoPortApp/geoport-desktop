@@ -3,7 +3,7 @@
 **Self-contained desktop studio on Windows, macOS & Linux. Complete untethered freedom on iPhone & iPad.**
 
 [![GeoPort Website](https://img.shields.io/badge/Website-geoport.me-38bdf8?style=for-the-badge)](https://geoport.me)
-[![Download Desktop v6.0.6](https://img.shields.io/badge/Download_Desktop-v6.0.6-38bdf8?style=for-the-badge)](https://github.com/GeoPortApp/geoport-desktop/releases/latest)
+[![Download Desktop v6.0.7](https://img.shields.io/badge/Download_Desktop-v6.0.7-38bdf8?style=for-the-badge)](https://github.com/GeoPortApp/geoport-desktop/releases/latest)
 [![Untethered iOS App](https://img.shields.io/badge/GeoPort_for_iOS-v6.0.1-2dd4bf?style=for-the-badge)](https://geoport.me/ios.html)
 [![Virtual GPS PRO](https://img.shields.io/badge/Virtual_GPS-PRO_%E2%80%A2_Experimental-a855f7?style=for-the-badge)](https://geoport.me/guide.html#virtual-gps)
 [![112+ Global Hotspots](https://img.shields.io/badge/Catalog-112+_Hotspots-10b981?style=for-the-badge)](https://geoport.me/hotspots.html)
@@ -11,13 +11,12 @@
 
 ---
 
-## ✨ What's New in Desktop `v6.0.6` & GeoPort for iOS `v6.0.1 (Build 013)`
+## ✨ What's New in Desktop `v6.0.7` & GeoPort for iOS `v6.0.1 (Build 016)`
 
-- **📱 Dynamic Island & Lock Screen Live Status (iOS • PRO):** Glance at your locked iPhone or Dynamic Island while using other apps to check your active location, GPX route progress, speed, remaining time, and travel cooldown. Fully customizable in *Settings › Lock Screen & Island* — including a **Privacy Mode** switch to hide your destination on a locked screen, plus quick **Pause** and Face ID–protected **Stop GPS** controls.
-- **🧭 Simple Guided Simulation Chooser (iOS & Desktop):** Clear, illustrated startup chooser on both platforms so you can pick the exact way you want to simulate in one tap (and hide the startup prompt anytime in Settings once you have your favorite setup).
-- **🔒 All-Day Background Reliability:** Keep Virtual GPS and street routes holding steady when you lock your screen or switch between apps.
-- **🌍 Smoother Long-Distance Travel & Instant Real-GPS Recovery:** Built-in `'GeoPort Sync'` Apple Shortcut support, smart Location Shield protection, an easy at-home tip for back-to-back worldwide jumps, and automatic real indoor GPS recovery the moment you tap **Stop GPS**.
-- **💚 Built-In Simulation Health Check & Clear PRO Slot Viewer:** Plain-English readiness and signal health checks on both iOS and Desktop, plus a transparent device list showing which iPhones occupy your PRO slots (your Desktop computers connect free using **0 device slots**).
+- **📲 Seamless Desktop ↔ iPhone Hand-Off (`PRO`):** Explore and steer on your big computer screen at home, then click **Hand Off to iOS** when heading out — your iPhone keeps your exact Virtual GPS location active in your pocket without snapping back. Come home and click **Connect** on Desktop to pick right back up on the big map! Includes a **Keep Location if Desktop Disconnects** switch so you decide whether walking out of Wi-Fi (or your computer going to sleep) automatically hands off to your iPhone or restores your real GPS.
+- **✨ Cleaner Desktop Map, Deeper Street Zoom & Unified Controller (`v6.0.7`):** Streamlined sidebar controls, closer street- and building-level zooming across every map style, and a single **`360° Stick ⇄ D-Pad`** floating controller that collapses into a compact pill in one click whenever you want a wide-open map.
+- **📱 Live Lock Screen & Dynamic Island Sync (`iOS • PRO`):** Clear **`Active`** and **`Remote`** badges on your iPhone HUD, Lock Screen, and Dynamic Island — automatically updating your current city and street name even while you steer wirelessly from your computer.
+- **🔒 All-Night Background Stability & Effortless Pairing:** Improved multi-device stability when running Desktop and iPhone side-by-side, plus one-tap **Paste Pairing File** and smoother iCloud / Files selection across every iOS version for Free Legacy Mode users.
 
 ---
 
@@ -30,13 +29,13 @@ GeoPort gives you clear choices depending on whether you want quick everyday map
 3. **📡 Wireless Remote Control (`PRO` — Desktop + iOS):** Plan routes, search places, check Fuel prices, and steer from your big computer screen while GeoPort for iOS runs whole-device Virtual GPS wirelessly over Wi-Fi.
 4. **💻 Desktop GPS Server (`PRO` — Desktop Only, No iOS App Needed):** Your computer acts directly as a whole-device GPS source for your iPhone over **USB, Wi-Fi, or Bluetooth** with zero iOS app required *(Windows 10/11 and Linux Bluetooth are proven; macOS Bluetooth is Experimental; USB and Wi-Fi work across all platforms)*.
 
-| Desktop: Choose Your Simulation Method | Desktop: Clean Virtual GPS & Health Check |
+| Desktop: Seamless Hand-Off to iOS & Clean Sidebar | Desktop: Remote Controls & Auto Hand-Off Switch |
 |---|---|
-| ![Desktop Choose Your Simulation Method](static/screenshots/desktop-v54/07-pro-connection-method-onboarding.png) | ![Settings Virtual GPS and Health Check](static/screenshots/desktop-v54/09-settings-virtual-gps-experimental.png) |
+| ![Desktop Remote Hand-Off to iOS](static/screenshots/desktop-v54/11-desktop-remote-handoff-modal.png) | ![Settings Virtual GPS and Auto Hand-Off](static/screenshots/desktop-v54/09-settings-virtual-gps-experimental.png) |
 
-| iPhone Lock Screen & Dynamic Island Live Status | iPhone Guided Simulation Chooser & Customization |
+| iPhone Lock Screen & Dynamic Island Live Status | iPhone Seamless Desktop Hand-Off & Controls |
 |---|---|
-| ![iPhone Lock Screen and Dynamic Island Live Activity](https://geoport.me/images/screenshots/framed/framed-v601-lockscreen-activity.png) | ![iPhone Simulation Method Chooser](https://geoport.me/images/screenshots/framed/framed-v601-sim-chooser.png) |
+| ![iPhone Lock Screen and Dynamic Island Live Activity](https://geoport.me/images/screenshots/framed/framed-v601-lockscreen-activity.png) | ![iPhone Desktop Remote and Auto Hand-Off](https://geoport.me/images/screenshots/framed/framed-v601-remote-handoff.png) |
 
 ---
 
@@ -49,7 +48,7 @@ When teleporting to another city or country (`> 17 km` / `> 10.5 mi` from your r
 
 ---
 
-## 🖥️ GeoPort Desktop `v6.0.6` (Windows · macOS · Linux)
+## 🖥️ GeoPort Desktop `v6.0.7` (Windows · macOS · Linux)
 
 Download the latest installer from **[GitHub Releases](https://github.com/GeoPortApp/geoport-desktop/releases/latest)** (`Windows .exe`, `macOS Apple Silicon .dmg`, `macOS Intel .dmg`, or `Ubuntu Linux .zip`). No jailbreak, no drivers, and no administrator privileges required.
 
@@ -67,8 +66,8 @@ Explore the visual tour at **[geoport.me/whats-new.html](https://geoport.me/what
 - **🛰️ Whole-Device Virtual GPS (PRO) + Free Legacy Simulation** with built-in **3-Day Free PRO Trial** right inside the app.
 - **📱 Customizable Lock Screen & Dynamic Island Live Status**, **Scheduled Route Playback**, **14 Themes**, **112+ Global Hotspots**, **Australian Fuel Finder**, and **20 Built-In Languages**.
 
-| Customizable Lock Screen & Island Settings | Streamlined iPhone Settings Hub |
+| Customizable Lock Screen & Island Settings | Guided Simulation Method Chooser |
 |---|---|
-| ![Settings Lock Screen and Dynamic Island](https://geoport.me/images/screenshots/framed/framed-v601-lockscreen-settings.png) | ![Streamlined iPhone Settings Hub](https://geoport.me/images/screenshots/framed/v52-settings-hub.png) |
+| ![Settings Lock Screen and Dynamic Island](https://geoport.me/images/screenshots/framed/framed-v601-lockscreen-settings.png) | ![iPhone Simulation Method Chooser](https://geoport.me/images/screenshots/framed/framed-v601-sim-chooser.png) |
 
 Need help or have questions? Visit **[geoport.me/guide.html](https://geoport.me/guide.html)** or join our **[Discord Community](https://discord.gg/genRca55Nb)**.
