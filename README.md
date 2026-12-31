@@ -11,7 +11,7 @@
 
 ---
 
-## ✨ What's New in Desktop `v6.0.7` & GeoPort for iOS `v6.0.1 (Build 016)`
+## ✨ What's New in Desktop `v6.0.7` & GeoPort for iOS `v6.0.1 (Build 017)`
 
 - **📲 Seamless Desktop ↔ iPhone Hand-Off (`PRO`):** Explore and steer on your big computer screen at home, then click **Hand Off to iOS** when heading out — your iPhone keeps your exact Virtual GPS location active in your pocket without snapping back. Come home and click **Connect** on Desktop to pick right back up on the big map! Includes a **Keep Location if Desktop Disconnects** switch so you decide whether walking out of Wi-Fi (or your computer going to sleep) automatically hands off to your iPhone or restores your real GPS.
 - **✨ Cleaner Desktop Map, Deeper Street Zoom & Unified Controller (`v6.0.7`):** Streamlined sidebar controls, closer street- and building-level zooming across every map style, and a single **`360° Stick ⇄ D-Pad`** floating controller that collapses into a compact pill in one click whenever you want a wide-open map.
