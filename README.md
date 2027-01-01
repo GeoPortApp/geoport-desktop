@@ -3,7 +3,7 @@
 **Self-contained desktop studio on Windows, macOS & Linux. Complete untethered freedom on iPhone & iPad.**
 
 [![GeoPort Website](https://img.shields.io/badge/Website-geoport.me-38bdf8?style=for-the-badge)](https://geoport.me)
-[![Download Desktop v6.0.7](https://img.shields.io/badge/Download_Desktop-v6.0.7-38bdf8?style=for-the-badge)](https://github.com/GeoPortApp/geoport-desktop/releases/latest)
+[![Download Desktop v6.0.8](https://img.shields.io/badge/Download_Desktop-v6.0.8-38bdf8?style=for-the-badge)](https://github.com/GeoPortApp/geoport-desktop/releases/latest)
 [![Untethered iOS App](https://img.shields.io/badge/GeoPort_for_iOS-v6.0.1-2dd4bf?style=for-the-badge)](https://geoport.me/ios.html)
 [![Virtual GPS PRO](https://img.shields.io/badge/Virtual_GPS-PRO_%E2%80%A2_Experimental-a855f7?style=for-the-badge)](https://geoport.me/guide.html#virtual-gps)
 [![112+ Global Hotspots](https://img.shields.io/badge/Catalog-112+_Hotspots-10b981?style=for-the-badge)](https://geoport.me/hotspots.html)
@@ -11,10 +11,10 @@
 
 ---
 
-## ✨ What's New in Desktop `v6.0.7` & GeoPort for iOS `v6.0.1 (Build 017)`
+## ✨ What's New in Desktop `v6.0.8` & GeoPort for iOS `v6.0.1 (Build 019)`
 
 - **📲 Seamless Desktop ↔ iPhone Hand-Off (`PRO`):** Explore and steer on your big computer screen at home, then click **Hand Off to iOS** when heading out — your iPhone keeps your exact Virtual GPS location active in your pocket without snapping back. Come home and click **Connect** on Desktop to pick right back up on the big map! Includes a **Keep Location if Desktop Disconnects** switch so you decide whether walking out of Wi-Fi (or your computer going to sleep) automatically hands off to your iPhone or restores your real GPS.
-- **✨ Cleaner Desktop Map, Deeper Street Zoom & Unified Controller (`v6.0.7`):** Streamlined sidebar controls, closer street- and building-level zooming across every map style, and a single **`360° Stick ⇄ D-Pad`** floating controller that collapses into a compact pill in one click whenever you want a wide-open map.
+- **✨ Cleaner Desktop Map, Deeper Street Zoom, Unified Controller & Reliable Apple ID Sign-In (`v6.0.8`):** Streamlined sidebar controls, closer street- and building-level zooming across every map style, smoother Apple ID sign-in in the built-in iOS Installer, and a single **`360° Stick ⇄ D-Pad`** floating controller that collapses into a compact pill in one click whenever you want a wide-open map.
 - **📱 Live Lock Screen & Dynamic Island Sync (`iOS • PRO`):** Clear **`Active`** and **`Remote`** badges on your iPhone HUD, Lock Screen, and Dynamic Island — automatically updating your current city and street name even while you steer wirelessly from your computer.
 - **🔒 All-Night Background Stability & Effortless Pairing:** Improved multi-device stability when running Desktop and iPhone side-by-side, plus one-tap **Paste Pairing File** and smoother iCloud / Files selection across every iOS version for Free Legacy Mode users.
 
@@ -48,7 +48,7 @@ When teleporting to another city or country (`> 17 km` / `> 10.5 mi` from your r
 
 ---
 
-## 🖥️ GeoPort Desktop `v6.0.7` (Windows · macOS · Linux)
+## 🖥️ GeoPort Desktop `v6.0.8` (Windows · macOS · Linux)
 
 Download the latest installer from **[GitHub Releases](https://github.com/GeoPortApp/geoport-desktop/releases/latest)** (`Windows .exe`, `macOS Apple Silicon .dmg`, `macOS Intel .dmg`, or `Ubuntu Linux .zip`). No jailbreak, no drivers, and no administrator privileges required.
 
